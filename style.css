@@ -99,7 +99,35 @@ main a {
 main a:hover {
     color: #806000;
 }
+/* Match table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    table-layout: fixed;
+}
 
+caption {
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+th, td {
+    border: 1px solid var(--color-gold);
+    padding: 12px;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+th {
+    background-color: var(--color-plum);
+    color: var(--color-white);
+}
+
+tr:nth-child(even) {
+    background-color: rgba(201, 151, 26, 0.1);
+}
 /* Registration form */
 form {
     max-width: 400px;
@@ -247,7 +275,7 @@ textarea:focus-visible {
     color: #c9971a;
 }
 
-#pikaValikko h3 {
+#pikaValikko h2 {
     color: white;
     margin-top: 0;
 }

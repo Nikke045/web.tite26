@@ -13,18 +13,23 @@
     <h1>Lapuan Lepakot</h1>
 
     <nav>
-        <button popovertarget="pikaValikko">
-            Pikavalikko
-        </button>
+    <a href="index.html">Etusivu</a>
+    <a href="listing.html">Ottelut</a>
+    <a href="contact.html">Harjoitukset</a>
+    <a href="about.html">Ilmoittaudu</a>
 
-        <div id="pikaValikko" popover>
-            <h3>Pikavalikko</h3>
-            <a href="index.html">Etusivu</a><br>
-            <a href="listing.html">Ottelut</a><br>
-            <a href="contact.html">Harjoitukset</a><br>
-            <a href="about.html">Ilmoittaudu</a>
-        </div>
-    </nav>
+    <button popovertarget="pikaValikko">
+        Pikavalikko
+    </button>
+
+    <div id="pikaValikko" popover>
+        <h2>Pikavalikko</h2>
+        <a href="index.html">Etusivu</a><br>
+        <a href="listing.html">Ottelut</a><br>
+        <a href="contact.html">Harjoitukset</a><br>
+        <a href="about.html">Ilmoittaudu</a>
+    </div>
+</nav>
 </header>
 
     <main>
@@ -80,15 +85,13 @@
     </tbody>
 </table>
 
-<h4>Otteluiden yhteenveto</h4>
+<h3>Otteluiden yhteenveto</h3>
 <p>Lepakot: 3 voittoa, 1 häviö.</p>
     </main>
 
     <footer>
         <p>Lapuan Lepakot ry</p>
     </footer>
-
-</body>
 <script>
 const haku = document.getElementById("otteluHaku");
 const lista = document.getElementById("otteluLista");
@@ -114,4 +117,6 @@ haku.addEventListener("input", function() {
     maara.textContent = "Näytetään " + naytettavat + " ottelua.";
 });
 </script>
+</body>
+
 </html>
