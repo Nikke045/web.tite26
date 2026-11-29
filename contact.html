@@ -36,6 +36,16 @@
  <main>
     <h2>Harjoitukset</h2>
 
+<h3>Seuran tiedot</h3>
+<div id="seuranTiedot">
+    <p>Ladataan seuran tietoja...</p>
+</div>
+
+<h3>Harjoitusajat</h3>
+
+<div id="harjoitukset">
+    <p>Ladataan harjoitusaikoja...</p>
+</div>
     <p>
         Lapuan Lepakot tarjoaa salibandyharjoituksia
         eri ikäisille pelaajille.
@@ -164,6 +174,81 @@ lomake.addEventListener("submit", function(event) {
    lomake.classList.add("hidden");
    viesti.classList.remove("hidden");
 });
+const harjoitukset = document.getElementById("harjoitukset");
+const seuranTiedot = document.getElementById("seuranTiedot");
+
+async function haeHarjoitukset() {
+    try {
+        let vastaus;
+
+for (let yritys = 1; yritys <= 3; yritys++) {
+    vastaus = await fetch(
+        "https://vectorsigma.org/briefer/api/v1/customer?customer=2&lang=fi"
+    );
+
+    if (vastaus.status !== 429) {
+        break;
+    }
+
+    if (yritys < 3) {
+        await new Promise(function(resolve) {
+            setTimeout(resolve, yritys * 2000);
+        });
+    }
+}
+
+if (vastaus.status === 429) {
+    throw new Error("Palvelin on liian kiireinen. Yritä myöhemmin uudelleen.");
+}
+        if (!vastaus.ok) {
+            throw new Error("Harjoitusten lataaminen epäonnistui.");
+        }
+
+        const tiedot = await vastaus.json();
+        seuranTiedot.innerHTML = "";
+
+const seuranTiedotLista = [
+    "Seura: " + tiedot.company,
+    "Laji: " + tiedot.type,
+    "Paikkakunta: " + tiedot.town,
+    "Yhteyshenkilö: " + tiedot.contact
+];
+
+seuranTiedotLista.forEach(function(tieto) {
+    const p = document.createElement("p");
+    p.textContent = tieto;
+    seuranTiedot.appendChild(p);
+});
+
+        harjoitukset.innerHTML = "";
+
+        if (!tiedot.training || tiedot.training.length === 0) {
+            harjoitukset.textContent = "Harjoitusaikoja ei löytynyt.";
+            return;
+        }
+
+        tiedot.training.forEach(function(harjoitus) {
+            const p = document.createElement("p");
+
+            p.textContent =
+                harjoitus.team + " – " +
+                harjoitus.day + " – " +
+                harjoitus.time + " – " +
+                harjoitus.place;
+
+            harjoitukset.appendChild(p);
+        });
+
+ } catch (virhe) {
+    seuranTiedot.textContent =
+        "Seuran tietojen lataaminen epäonnistui.";
+
+    harjoitukset.textContent =
+        "Harjoitusaikojen lataaminen epäonnistui. Yritä myöhemmin uudelleen.";
+}
+}
+
+haeHarjoitukset();
 </script>
 </body>
 </html>

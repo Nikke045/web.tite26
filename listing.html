@@ -54,37 +54,33 @@
 >
 
 <p id="tulosMaara" role="status" aria-live="polite">
-    Näytetään 4 ottelua.
+    Ladataan otteluita...
 </p>
-
+<button id="naytaLisaa" type="button" hidden>
+    Näytä lisää otteluita
+</button>
 <table>
-    <caption>Lapuan Lepakoiden aikaisempien otteluiden tulokset</caption>
+    <caption>Lapuan Lepakoiden ottelut</caption>
     <thead>
         <tr>
-            <th scope="col">Ottelu</th>
+            <th scope="col">Joukkue</th>
+            <th scope="col">Vastustaja</th>
+            <th scope="col">Päivämäärä</th>
+            <th scope="col">Aika</th>
+            <th scope="col">Paikka</th>
             <th scope="col">Tulos</th>
+            <th scope="col">Lisätiedot</th>
         </tr>
     </thead>
     <tbody id="otteluLista">
         <tr>
-            <td>Lepakot – Karhut</td>
-            <td>0–1</td>
-        </tr>
-        <tr>
-            <td>Lepakot – Kissat</td>
-            <td>1–0</td>
-        </tr>
-        <tr>
-            <td>Lepakot – Ampiaiset</td>
-            <td>1–0</td>
-        </tr>
-        <tr>
-            <td>Lepakot – Koirat</td>
-            <td>1–0</td>
+            <td colspan="7">Ladataan otteluita...</td>
         </tr>
     </tbody>
 </table>
-
+<div id="ottelunTiedot">
+    <p>Valitse ottelu nähdäksesi lisätiedot.</p>
+</div>
 <h3>Otteluiden yhteenveto</h3>
 <p>Lepakot: 3 voittoa, 1 häviö.</p>
     </main>
@@ -96,26 +92,215 @@
 const haku = document.getElementById("otteluHaku");
 const lista = document.getElementById("otteluLista");
 const maara = document.getElementById("tulosMaara");
+const lisaaNappi = document.getElementById("naytaLisaa");
+const ottelunTiedot = document.getElementById("ottelunTiedot");
 
-haku.addEventListener("input", function() {
-    const hakusana = haku.value.toLowerCase();
-    const ottelut = lista.querySelectorAll("tr");
+async function haeOttelunTiedot(id) {
+    ottelunTiedot.textContent = "Ladataan ottelun tietoja...";
+   
 
-    let naytettavat = 0;
+    try {
+    let vastaus;
 
-    ottelut.forEach(function(ottelu) {
-        const teksti = ottelu.textContent.toLowerCase();
+for (let yritys = 1; yritys <= 3; yritys++) {
+    vastaus = await fetch(
+        "https://vectorsigma.org/briefer/api/v1/items/" +
+        encodeURIComponent(id) + "?customer=2&lang=fi"
+    );
 
-        if (teksti.includes(hakusana)) {
-            ottelu.style.display = "";
-            naytettavat++;
-        } else {
-            ottelu.style.display = "none";
+    if (vastaus.status !== 429) {
+        break;
+    }
+
+    if (yritys < 3) {
+        ottelunTiedot.textContent =
+            "Liikaa pyyntöjä. Yritetään uudelleen...";
+
+        await new Promise(function(resolve) {
+            setTimeout(resolve, yritys * 2000);
+        });
+    }
+}
+
+if (vastaus.status === 429) {
+    throw new Error(
+        "Palvelin on liian kiireinen. Yritä myöhemmin uudelleen."
+    );
+}
+
+        if (!vastaus.ok) {
+            throw new Error("Ottelun tietoja ei voitu ladata.");
         }
+
+        const tiedot = await vastaus.json();
+        console.log(tiedot);
+        const ottelu = tiedot.item || tiedot;
+
+        
+
+        ottelunTiedot.innerHTML = "";
+
+        const otsikko = document.createElement("h3");
+        otsikko.textContent = "Ottelun lisätiedot";
+        ottelunTiedot.appendChild(otsikko);
+
+        const kentat = [
+            "Joukkue: " + ottelu.team,
+            "Vastustaja: " + ottelu.opponent,
+            "Päivämäärä: " + ottelu.date,
+            "Aika: " + ottelu.time,
+            "Paikka: " + ottelu.venue,
+            "Tulos: " + (ottelu.result || "Ei pelattu")
+        ];
+
+        kentat.forEach(function(tieto) {
+            const p = document.createElement("p");
+            p.textContent = tieto;
+            ottelunTiedot.appendChild(p);
+        });
+
+        if (ottelu.periods) {
+            const jaksot = document.createElement("p");
+            jaksot.textContent =
+                "Erät: " + JSON.stringify(ottelu.periods);
+
+            ottelunTiedot.appendChild(jaksot);
+        }
+
+     } catch (virhe) {
+        ottelunTiedot.textContent =
+            virhe.message || "Ottelun tietojen lataaminen epäonnistui.";
+    }
+}
+
+
+let kaikkiOttelut = [];
+let seuraavaSivu = null;
+let kokonaisMaara = 0;
+
+async function haeOttelut(cursor = null) {
+    try {
+        maara.textContent = "Ladataan otteluita...";
+        lisaaNappi.disabled = true;
+
+        let osoite =
+            "https://vectorsigma.org/briefer/api/v1/items?customer=2&lang=fi";
+
+        if (cursor) {
+            osoite += "&cursor=" + encodeURIComponent(cursor);
+        }
+
+       let vastaus;
+
+for (let yritys = 1; yritys <= 3; yritys++) {
+    vastaus = await fetch(osoite);
+
+    if (vastaus.status !== 429) {
+        break;
+    }
+
+    if (yritys < 3) {
+        maara.textContent =
+            "Liikaa pyyntöjä. Yritetään uudelleen...";
+
+        await new Promise(function(resolve) {
+            setTimeout(resolve, yritys * 2000);
+        });
+    }
+}
+
+if (vastaus.status === 429) {
+    throw new Error(
+        "Palvelin vastaanotti liian monta pyyntöä. Yritä myöhemmin uudelleen."
+    );
+}
+
+        if (!vastaus.ok) {
+            throw new Error("Otteluiden lataaminen epäonnistui.");
+        }
+
+        const tiedot = await vastaus.json();
+
+        kaikkiOttelut = kaikkiOttelut.concat(tiedot.items || []);
+        kokonaisMaara = tiedot.total;
+        seuraavaSivu = tiedot.next;
+
+        naytaOttelut();
+
+    } catch (virhe) {
+        maara.textContent = virhe.message;
+    } finally {
+        lisaaNappi.disabled = false;
+    }
+}
+
+function naytaOttelut() {
+    const hakusana = haku.value.toLowerCase();
+
+    const suodatetut = kaikkiOttelut.filter(function(ottelu) {
+        return (
+            ottelu.team.toLowerCase().includes(hakusana) ||
+            ottelu.opponent.toLowerCase().includes(hakusana)
+        );
     });
 
-    maara.textContent = "Näytetään " + naytettavat + " ottelua.";
+    lista.innerHTML = "";
+
+    if (suodatetut.length === 0) {
+        lista.innerHTML = `
+            <tr>
+                <td colspan="7">Otteluita ei löytynyt.</td>
+            </tr>
+        `;
+    }
+
+    suodatetut.forEach(function(ottelu) {
+        const rivi = document.createElement("tr");
+
+        const solut = [
+            ottelu.team,
+            ottelu.opponent,
+            ottelu.date,
+            ottelu.time,
+            ottelu.venue,
+            ottelu.result || "Ei pelattu"
+        ];
+
+        solut.forEach(function(tieto) {
+            const solu = document.createElement("td");
+            solu.textContent = tieto;
+            rivi.appendChild(solu);
+        });
+        const toimintoSolu = document.createElement("td");
+const nappi = document.createElement("button");
+
+nappi.textContent = "Näytä tiedot";
+
+nappi.addEventListener("click", function() {
+    haeOttelunTiedot(ottelu.id);
 });
+
+toimintoSolu.appendChild(nappi);
+rivi.appendChild(toimintoSolu);
+        lista.appendChild(rivi);
+    });
+
+    maara.textContent =
+        "Näytetään " + suodatetut.length +
+        " / " + kokonaisMaara + " ottelua.";
+
+    lisaaNappi.hidden = !seuraavaSivu;
+}
+
+haku.addEventListener("input", naytaOttelut);
+
+lisaaNappi.addEventListener("click", function() {
+    if (seuraavaSivu) {
+        haeOttelut(seuraavaSivu);
+    }
+});
+
+haeOttelut();
 </script>
 </body>
 
