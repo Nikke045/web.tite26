@@ -151,29 +151,73 @@ input, textarea {
 textarea {
     min-height: 100px;
 }
+/* Desktop layout */
+@media (min-width: 601px) {
+    header {
+        padding: 40px;
+    }
 
+    nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    main {
+        padding: 50px 30px;
+    }
+
+    form {
+        max-width: 500px;
+    }
+}
 /* Mobile responsiveness */
 @media (max-width: 600px) {
     header {
         padding: 15px;
     }
 
+    header h1 {
+        font-size: 24px;
+    }
+
     nav {
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        align-items: stretch;
+        gap: 10px;
     }
 
     nav a {
-        margin: 5px;
+        margin: 0;
+        padding: 8px;
+    }
+
+    nav button {
+        width: 100%;
     }
 
     main {
-        padding: var(--spacing-medium);
+        padding: 20px 15px;
     }
-    
-    input, textarea {
-        max-width: 100%;
+
+    form {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 6px;
     }
 }
 /* Automatic dark mode */
