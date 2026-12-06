@@ -82,6 +82,7 @@ button {
     padding: 12px 25px;
     border-radius: 6px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 button:hover {
@@ -115,9 +116,11 @@ caption {
 
 th, td {
     border: 1px solid var(--color-gold);
-    padding: 12px;
+    padding: 6px;
     text-align: left;
     overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
 }
 
 th {
@@ -213,11 +216,36 @@ textarea {
     }
 
     table {
-        font-size: 13px;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 11px;
+}
+
+th, td {
+    padding: 4px;
+    overflow-wrap: anywhere;
+}
+
+td button {
+    width: 100%;
+    padding: 6px 2px;
+    font-size: 10px;
+    box-sizing: border-box;
+}
+    table {
+        table-layout: auto;
+        font-size: 11px;
     }
 
     th, td {
-        padding: 6px;
+        padding: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    td button {
+        padding: 6px 3px;
+        font-size: 10px;
+        white-space: normal;
     }
 }
 /* Automatic dark mode */
