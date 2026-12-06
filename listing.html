@@ -59,8 +59,9 @@
 <button id="naytaLisaa" type="button" hidden>
     Näytä lisää otteluita
 </button>
+<div class="table-container">
 <table>
-    <caption>Lapuan Lepakoiden ottelut</caption>
+    <caption>Lapuan Lepakoiden ottelut</caption><table>
     <thead>
         <tr>
             <th scope="col">Joukkue</th>
@@ -78,6 +79,7 @@
         </tr>
     </tbody>
 </table>
+</div>
 <div id="ottelunTiedot">
     <p>Valitse ottelu nähdäksesi lisätiedot.</p>
 </div>
@@ -133,8 +135,11 @@ if (vastaus.status === 429) {
         }
 
         const tiedot = await vastaus.json();
-        console.log(tiedot);
-        const ottelu = tiedot.item || tiedot;
+        const ottelu = tiedot && tiedot.item ? tiedot.item : tiedot;
+
+        if (!ottelu || typeof ottelu !== "object") {
+        throw new Error("Ottelun tietoja ei löytynyt.");
+        }
 
         
 
@@ -144,14 +149,14 @@ if (vastaus.status === 429) {
         otsikko.textContent = "Ottelun lisätiedot";
         ottelunTiedot.appendChild(otsikko);
 
-        const kentat = [
-            "Joukkue: " + ottelu.team,
-            "Vastustaja: " + ottelu.opponent,
-            "Päivämäärä: " + ottelu.date,
-            "Aika: " + ottelu.time,
-            "Paikka: " + ottelu.venue,
-            "Tulos: " + (ottelu.result || "Ei pelattu")
-        ];
+       const kentat = [
+    "Joukkue: " + (ottelu.team || "Ei tietoa"),
+    "Vastustaja: " + (ottelu.opponent || "Ei tietoa"),
+    "Päivämäärä: " + (ottelu.date || "Ei tietoa"),
+    "Aika: " + (ottelu.time || "Ei tietoa"),
+    "Paikka: " + (ottelu.venue || "Ei tietoa"),
+    "Tulos: " + (ottelu.result || "Ei pelattu")
+];
 
         kentat.forEach(function(tieto) {
             const p = document.createElement("p");
@@ -159,7 +164,7 @@ if (vastaus.status === 429) {
             ottelunTiedot.appendChild(p);
         });
 
-        if (ottelu.periods) {
+        if (ottelu.periods && ottelu.periods.length > 0) {
             const jaksot = document.createElement("p");
             jaksot.textContent =
                 "Erät: " + JSON.stringify(ottelu.periods);
@@ -220,7 +225,7 @@ if (vastaus.status === 429) {
         }
 
         const tiedot = await vastaus.json();
-
+        
         kaikkiOttelut = kaikkiOttelut.concat(tiedot.items || []);
         kokonaisMaara = tiedot.total;
         seuraavaSivu = tiedot.next;
@@ -237,12 +242,19 @@ if (vastaus.status === 429) {
 function naytaOttelut() {
     const hakusana = haku.value.toLowerCase();
 
-    const suodatetut = kaikkiOttelut.filter(function(ottelu) {
-        return (
-            ottelu.team.toLowerCase().includes(hakusana) ||
-            ottelu.opponent.toLowerCase().includes(hakusana)
-        );
-    });
+const suodatetut = kaikkiOttelut.filter(function(ottelu) {
+    if (!ottelu) {
+        return false;
+    }
+
+    const joukkue = String(ottelu.team || "").toLowerCase();
+    const vastustaja = String(ottelu.opponent || "").toLowerCase();
+
+    return (
+        joukkue.includes(hakusana) ||
+        vastustaja.includes(hakusana)
+    );
+});
 
     lista.innerHTML = "";
 
@@ -257,14 +269,14 @@ function naytaOttelut() {
     suodatetut.forEach(function(ottelu) {
         const rivi = document.createElement("tr");
 
-        const solut = [
-            ottelu.team,
-            ottelu.opponent,
-            ottelu.date,
-            ottelu.time,
-            ottelu.venue,
-            ottelu.result || "Ei pelattu"
-        ];
+      const solut = [
+    ottelu.team || "Ei tietoa",
+    ottelu.opponent || "Ei tietoa",
+    ottelu.date || "Ei tietoa",
+    ottelu.time || "Ei tietoa",
+    ottelu.venue || "Ei tietoa",
+    ottelu.result || "Ei pelattu"
+];
 
         solut.forEach(function(tieto) {
             const solu = document.createElement("td");
