@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nikke045.github.io/web.tite26/sitemap.xml

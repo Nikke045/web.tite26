@@ -4,8 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harjoitukset - Lapuan Lepakot</title>
+    <title>Harjoitukset – Lapuan Lepakot ry</title>
+<meta name="description" content="Tutustu Lapuan Lepakoiden salibandyharjoituksiin ja seurueen henkilökuntaan!">
+<meta property="og:title" content="Harjoitukset – Lapuan Lepakot ry">
+<meta property="og:description" content="Tutustu Lapuan Lepakoiden harjoitusaikoihin ja yhteystietoihin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nikke045.github.io/web.tite26/contact.html">
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 
 <body>
@@ -38,13 +44,21 @@
 
 <h3>Seuran tiedot</h3>
 <div id="seuranTiedot">
-    <p>Ladataan seuran tietoja...</p>
+    <p>Seura: Lapuan Lepakot ry</p>
+    <p>Laji: Salibandyseura</p>
+    <p>Paikkakunta: Lapua</p>
+    <p>Yhteyshenkilö: Jari Hietala</p>
 </div>
 
 <h3>Harjoitusajat</h3>
-
 <div id="harjoitukset">
-    <p>Ladataan harjoitusaikoja...</p>
+    <ul>
+        <li>P12 – Maanantai 17:00–18:30, Lapuan liikuntahalli</li>
+        <li>T12 – Tiistai 16:30–18:00, Lapuan liikuntahalli</li>
+        <li>P15 – Keskiviikko 16:30–18:00, Lapuan liikuntahalli</li>
+        <li>Naiset – Torstai 19:30–21:00, Lapuan liikuntahalli</li>
+        <li>Miehet – Sunnuntai 16:30–18:00, Lapuan liikuntahalli</li>
+    </ul>
 </div>
     <p>
         Lapuan Lepakot tarjoaa salibandyharjoituksia
@@ -239,12 +253,8 @@ seuranTiedotLista.forEach(function(tieto) {
             harjoitukset.appendChild(p);
         });
 
- } catch (virhe) {
-    seuranTiedot.textContent =
-        "Seuran tietojen lataaminen epäonnistui.";
-
-    harjoitukset.textContent =
-        "Harjoitusaikojen lataaminen epäonnistui. Yritä myöhemmin uudelleen.";
+ } catch(virhe) {
+    console.error("API:n lataaminen epäonnistui:", virhe);
 }
 }
 

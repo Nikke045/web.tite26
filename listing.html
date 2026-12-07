@@ -4,8 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ottelut - Lapuan Lepakot</title>
+    <title>Ottelut – Lapuan Lepakot ry</title>
+<meta name="description" content="Katso Lapuan Lepakoiden ottelut ja tulokset">
+<meta property="og:title" content="Ottelut – Lapuan Lepakot ry">
+<meta property="og:description" content="Katso Lapuan Lepakoiden ottelut ja tulokset.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nikke045.github.io/web.tite26/listing.html">
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 
@@ -40,11 +46,7 @@
     sekä aikaisempien otteluiden tulokset.
 </p>
 
-<h3>Tulevat ottelut</h3>
-
-<p>Lepakot vastaan Karhut – UUSINTA OTTELU</p>
-
-<h3>Aikaisemmat ottelut</h3>
+<h3>Ottelulista</h3>
 
 <label for="otteluHaku">Etsi ottelua:</label>
 <input
@@ -61,7 +63,7 @@
 </button>
 <div class="table-container">
 <table>
-    <caption>Lapuan Lepakoiden ottelut</caption><table>
+    <caption>Lapuan Lepakoiden ottelut</caption>
     <thead>
         <tr>
             <th scope="col">Joukkue</th>
@@ -74,17 +76,19 @@
         </tr>
     </thead>
     <tbody id="otteluLista">
-        <tr>
-            <td colspan="7">Ladataan otteluita...</td>
-        </tr>
-    </tbody>
-</table>
+    <tr>
+        <td colspan="7">
+            Ottelulistaa ei tällä hetkellä voida näyttää.
+            Otteluiden yhteenveto löytyy alta.
+        </td>
+    </tr>
+</tbody>
+    </table>
 </div>
+
 <div id="ottelunTiedot">
     <p>Valitse ottelu nähdäksesi lisätiedot.</p>
 </div>
-<h3>Otteluiden yhteenveto</h3>
-<p>Lepakot: 3 voittoa, 1 häviö.</p>
     </main>
 
     <footer>
@@ -233,8 +237,10 @@ if (vastaus.status === 429) {
         naytaOttelut();
 
     } catch (virhe) {
-        maara.textContent = virhe.message;
-    } finally {
+    maara.textContent =
+        "Otteluiden lataaminen epäonnistui. Alla on sivun varatiedot.";
+    console.error("Otteluiden lataaminen epäonnistui:", virhe);
+}finally {
         lisaaNappi.disabled = false;
     }
 }
