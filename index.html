@@ -37,6 +37,19 @@
     </header>
 
     <main>
+     <section id="reviews">
+    <h2>Asiakkaidemme arvostelut</h2>
+
+    <label>
+        <input type="checkbox" id="highRatingFilter">
+        Näytä vain 4–5 tähden arvostelut
+    </label>
+
+    <div id="reviews-list">
+        <p>Arvosteluja ladataan...</p>
+    </div>
+</section>
+</section>
         <h2>Tervetuloa Lapuan Lepakoiden sivulle!</h2>
 
         <p>
@@ -57,6 +70,83 @@
     <footer>
         <p>Lapuan Lepakot ry</p>
     </footer>
+<script>
+const REVIEWS_URL = "https://vectorsigma.org/briefer/api/v1/reviews?customer=2&lang=fi";
+async function haeArvostelut() {
+    const lista = document.getElementById("reviews-list");
+    const suodatin = document.getElementById("highRatingFilter");
 
+    try {
+        const vastaus = await fetch(REVIEWS_URL);
+
+        if (!vastaus.ok) {
+            throw new Error("Arvostelujen lataaminen epäonnistui.");
+        }
+
+        const data = await vastaus.json();
+        const arvostelut = data.items || [];
+
+        // Palautetaan aiemmin tallennettu suodatinvalinta
+        suodatin.checked =
+            localStorage.getItem("highRatingFilter") === "true";
+
+        function naytaArvostelut() {
+            lista.replaceChildren();
+
+            const naytettavat = arvostelut.filter(arvostelu => {
+                return !suodatin.checked ||
+                    Number(arvostelu.rating) >= 4;
+            });
+
+            if (naytettavat.length === 0) {
+                lista.textContent = "Arvosteluja ei löytynyt.";
+                return;
+            }
+
+            naytettavat.forEach(arvostelu => {
+                const artikkeli = document.createElement("article");
+
+                artikkeli.dataset.id = arvostelu.id;
+                artikkeli.dataset.rating = arvostelu.rating;
+
+                const tahdet = document.createElement("p");
+                tahdet.className = "review-stars";
+                tahdet.textContent =
+                    "★".repeat(Number(arvostelu.rating)) +
+                    "☆".repeat(5 - Number(arvostelu.rating));
+
+                const nimi = document.createElement("h3");
+                nimi.textContent =
+                    arvostelu.name || "Anonyymi";
+
+                const teksti = document.createElement("p");
+                teksti.textContent = arvostelu.text;
+
+                artikkeli.append(tahdet, nimi, teksti);
+                lista.appendChild(artikkeli);
+            });
+        }
+
+        suodatin.addEventListener("change", () => {
+            localStorage.setItem(
+                "highRatingFilter",
+                suodatin.checked
+            );
+
+            naytaArvostelut();
+        });
+
+        naytaArvostelut();
+
+    } catch (virhe) {
+        lista.textContent =
+            "Arvosteluja ei voitu ladata juuri nyt.";
+
+        console.error(virhe);
+    }
+}
+
+haeArvostelut();
+</script>
 </body>
 </html>
