@@ -48,7 +48,7 @@
     <div id="reviews-list">
         <p>Arvosteluja ladataan...</p>
     </div>
-</section>
+
 </section>
         <h2>Tervetuloa Lapuan Lepakoiden sivulle!</h2>
 
@@ -72,6 +72,7 @@
     </footer>
 <script>
 const REVIEWS_URL = "https://vectorsigma.org/briefer/api/v1/reviews?customer=2&lang=fi";
+
 async function haeArvostelut() {
     const lista = document.getElementById("reviews-list");
     const suodatin = document.getElementById("highRatingFilter");
