@@ -10,6 +10,7 @@
 <meta property="og:description" content="Katso Lapuan Lepakoiden ottelut ja tulokset.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nikke045.github.io/web.tite26/listing.html">
+<meta property="og:image" content="https://nikke045.github.io/web.tite26/lapuan-lepakot-og.webp">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -56,7 +57,11 @@
 >
 
 <p id="tulosMaara" role="status" aria-live="polite">
-    Ladataan otteluita...
+    Ottelutietoja ei voida päivittää ilman JavaScriptiä.
+    Voit tutustua joukkueeseemme ja harjoituksiimme
+    <a href="contact.html">Harjoitukset-sivulla</a>.
+    Lisätietoja seurasta löydät myös
+    <a href="index.html">etusivulta</a>.
 </p>
 <button id="naytaLisaa" type="button" hidden>
     Näytä lisää otteluita
@@ -66,24 +71,33 @@
     <caption>Lapuan Lepakoiden ottelut</caption>
     <thead>
         <tr>
-            <th scope="col">Joukkue</th>
-            <th scope="col">Vastustaja</th>
-            <th scope="col">Päivämäärä</th>
-            <th scope="col">Aika</th>
-            <th scope="col">Paikka</th>
-            <th scope="col">Tulos</th>
-            <th scope="col">Lisätiedot</th>
+            <th>Joukkue</th>
+            <th>Vastustaja</th>
+            <th>Päivämäärä</th>
+            <th>Aika</th>
+            <th>Paikka</th>
+            <th>Tulos</th>
+            <th>Lisätiedot</th>
         </tr>
     </thead>
     <tbody id="otteluLista">
-    <tr>
-        <td colspan="7">
-            Ottelulistaa ei tällä hetkellä voida näyttää.
-            Otteluiden yhteenveto löytyy alta.
-        </td>
-    </tr>
-</tbody>
-    </table>
+        <tr id="javascriptFallback">
+            <td colspan="7">
+                Ottelulistaa ei voida ladata ilman JavaScriptiä.
+                Otteluiden ajantasaiset tiedot ja tulokset näytetään,
+                kun JavaScript on käytössä.
+                Voit tutustua myös muihin seuran sivuihin:
+                <a href="contact.html">Harjoitukset</a> ja
+                <a href="about.html">Ilmoittautuminen</a>.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="7">
+                Ottelulistaa ei tällä hetkellä voida näyttää.
+            </td>
+        </tr>
+    </tbody>
+</table>
 </div>
 
 <div id="ottelunTiedot">
@@ -188,6 +202,11 @@ let seuraavaSivu = null;
 let kokonaisMaara = 0;
 
 async function haeOttelut(cursor = null) {
+    const fallback = document.getElementById("javascriptFallback");
+
+if (fallback) {
+    fallback.hidden = true;
+}
     try {
         maara.textContent = "Ladataan otteluita...";
         lisaaNappi.disabled = true;
