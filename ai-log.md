@@ -9,3 +9,11 @@ Pikavalikon luominen.
 Ilmoittautumisen onnistumisviestin parantaminen.
 Käytin Tässä apuna Chat GPT
 Koodin toimivuuden testasin itse
+## E4- ja E5-muutokset
+Käytin ChatGPT:tä apuna seuraavissa kehitystöissä:
+Ottelulistan sivutuksen tarkistaminen ja korjaaminen.
+Puuttuvien ja virheellisten API-tietojen käsittelyn parantaminen.
+JavaScriptin ollessa pois käytöstä näytettävien varatietojen lisääminen.
+Sivuston Open Graph -kuvan lisääminen.
+404-virhesivun linkkien korjaaminen.
+Testasin muutokset itse selaimessa ja kehittäjätyökaluilla.

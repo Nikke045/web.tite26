@@ -306,6 +306,9 @@ button {
     background-color: #e5b94f;
     color: #18121c;
 }
+.error {
+    color: #ff8a80;
+}
 }
 /* Hide elements until they are needed */
 .hidden {
@@ -313,7 +316,7 @@ button {
 }
 
 .error {
-    color: #ff7777;
+    color: #b00020;
     font-size: 14px;
 }
 
@@ -390,4 +393,9 @@ textarea:focus-visible {
 .review-stars {
     color: #c9971a;
     font-size: 22px;
+}
+@media (prefers-color-scheme: dark) {
+    .error {
+        color: #ff8a80;
+    }
 }
